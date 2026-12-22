@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aleviten – Zwischen Licht und Schatten</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#10101c;
+ color:white;
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+}
+
+header{
+ text-align:center;
+ padding:25px 10px 12px;
+}
+
+header h1{
+ font-size:clamp(25px,5vw,43px);
+ letter-spacing:5px;
+ margin:5px;
+ text-shadow:0 0 20px #c7a8ff;
+}
+
+header p{
+ color:#bdb9d0;
+ font-family:Arial,sans-serif;
+ font-size:12px;
+ letter-spacing:3px;
+}
+
+.book{
+ width:min(1050px,96%);
+ margin:15px auto;
+ perspective:1500px;
+}
+
+.page{
+ min-height:650px;
+ position:relative;
+ overflow:hidden;
+ border:3px solid #373044;
+ background:#161725;
+ box-shadow:0 20px 70px #000b;
+ animation:turn .65s ease;
+}
+
+@keyframes turn{
+ 0%{opacity:.3;transform:rotateY(-13deg) scale(.97)}
+ 100%{opacity:1;transform:rotateY(0) scale(1)}
+}
+
+.art{
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+}
+
+.art::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ radial-gradient(ellipse at 50% 40%,transparent 10%,#080914aa 100%);
+ z-index:2;
+ pointer-events:none;
+}
+
+.sky{
+ position:absolute;
+ inset:0;
+}
+
+.night .sky{
+ background:
+ radial-gradient(ellipse at 75% 22%,#233d65 0%,transparent 40%),
+ linear-gradient(#071225,#172442 55%,#443e5b);
+}
+
+.sunset .sky{
+ background:
+ radial-gradient(ellipse at 50% 65%,#ffe8a0 0%,#ed9760 18%,transparent 48%),
+ linear-gradient(#59416b,#d77872 65%,#f1ae76);
+}
+
+.day .sky{
+ background:
+ radial-gradient(ellipse at 70% 20%,#fff5b4 0%,transparent 25%),
+ linear-gradient(#77a9c5,#d7e8dc 70%,#66816e);
+}
+
+.history .sky{
+ background:
+ linear-gradient(#342b44,#76515a 65%,#d19b72);
+}
+
+.room .sky{
+ background:
+ radial-gradient(ellipse at 70% 20%,#d4c4a0,transparent 35%),
+ linear-gradient(#242a3b,#56505c 65%,#252431);
+}
+
+.music .sky{
+ background:
+ radial-gradient(ellipse at 50% 40%,#d49c59,transparent 35%),
+ linear-gradient(#211b32,#514052 65%,#171521);
+}
+
+.moon{
+ position:absolute;
+ width:125px;
+ height:125px;
+ border-radius:50%;
+ top:10%;
+ right:13%;
+ background:#fff6d5;
+ box-shadow:0 0 35px 12px #fff3c477,
+            0 0 100px 35px #c5d6ff33;
+}
+
+.sun{
+ position:absolute;
+ width:160px;
+ height:160px;
+ border-radius:50%;
+ top:14%;
+ right:13%;
+ background:#fff1b1;
+ box-shadow:0 0 60px 25px #ffe4a655,
+            0 0 150px 70px #ffbd8055;
+}
+
+.stars{
+ position:absolute;
+ inset:0;
+ background-image:
+ radial-gradient(white 1px,transparent 1.5px),
+ radial-gradient(#b8d5ff 1px,transparent 1.5px);
+ background-size:83px 91px,137px 117px;
+ background-position:10px 20px,50px 40px;
+ opacity:.7;
+}
+
+.land{
+ position:absolute;
+ bottom:0;
+ left:-5%;
+ width:110%;
+ height:32%;
+ background:#111827;
+ clip-path:polygon(0 60%,15% 30%,30% 55%,48% 10%,67% 55%,82% 25%,100% 60%,100% 100%,0 100%);
+}
+
+.land.second{
+ height:20%;
+ background:#263248;
+ clip-path:polygon(0 40%,20% 5%,38% 50%,58% 15%,78% 45%,100% 10%,100% 100%,0 100%);
+}
+
+.character{
+ position:absolute;
+ bottom:13%;
+ left:20%;
+ width:125px;
+ height:270px;
+ z-index:3;
+}
+
+.character .head{
+ position:absolute;
+ top:0;
+ left:35px;
+ width:62px;
+ height:72px;
+ border-radius:48% 48% 43% 43%;
+ background:#16151e;
+}
+
+.character .hair{
+ position:absolute;
+ top:-12px;
+ left:24px;
+ width:82px;
+ height:65px;
+ border-radius:60% 50% 20% 20%;
+ background:#0b0b13;
+ z-index:2;
+}
+
+.character .body{
+ position:absolute;
+ top:65px;
+ left:14px;
+ width:105px;
+ height:185px;
+ background:#141522;
+ clip-path:polygon(30% 0,70% 0,100% 25%,85% 100%,15% 100%,0 25%);
+}
+
+.character.two{
+ left:auto;
+ right:20%;
+ transform:scale(.88);
+}
+
+.character.two .body{
+ background:#252130;
+}
+
+.light{
+ position:absolute;
+ width:320px;
+ height:320px;
+ border-radius:50%;
+ background:#ffe9aa20;
+ filter:blur(40px);
+ left:5%;
+ bottom:0;
+}
+
+.scene-title{
+ position:absolute;
+ z-index:5;
+ top:7%;
+ left:7%;
+ max-width:80%;
+ font-size:clamp(27px,5vw,54px);
+ font-weight:bold;
+ line-height:1.05;
+ text-shadow:3px 4px 8px #000;
+}
+
+.scene-title small{
+ display:block;
+ font-family:Arial,sans-serif;
+ font-size:11px;
+ letter-spacing:4px;
+ color:#f4d8b0;
+ margin-bottom:15px;
+}
+
+.dialogue{
+ position:absolute;
+ z-index:6;
+ background:#fff9ed;
+ color:#211d2b;
+ padding:17px 22px;
+ border-radius:48% 45% 45% 12%;
+ width:min(340px,75%);
+ font-family:Arial,sans-serif;
+ font-size:15px;
+ line-height:1.55;
+ box-shadow:4px 7px 0 #0005;
+}
+
+.dialogue b{
+ display:block;
+ color:#77528b;
+ font-size:11px;
+ letter-spacing:2px;
+ margin-bottom:5px;
+ text-transform:uppercase;
+}
+
+.d1{top:29%;left:5%}
+.d2{top:50%;right:5%;border-radius:45% 45% 12% 45%}
+
+.story{
+ position:absolute;
+ z-index:7;
+ bottom:5%;
+ left:5%;
+ width:90%;
+ padding:20px;
+ background:linear-gradient(90deg,#11121eeF,#11121eB0);
+ border-left:4px solid #d6b77d;
+ font-size:15px;
+ line-height:1.65;
+ backdrop-filter:blur(8px);
+}
+
+.story strong{
+ color:#e7c994;
+}
+
+.chapter{
+ position:absolute;
+ top:17px;
+ right:20px;
+ z-index:8;
+ font-family:Arial,sans-serif;
+ font-size:10px;
+ letter-spacing:3px;
+ color:#eee0c8;
+}
+
+.page-number{
+ position:absolute;
+ bottom:12px;
+ right:15px;
+ z-index:10;
+ font-family:Arial,sans-serif;
+ font-size:11px;
+ color:#d5c6a9;
+}
+
+.impact{
+ position:absolute;
+ z-index:4;
+ inset:0;
+ background:repeating-linear-gradient(
+  115deg,transparent 0px,transparent 35px,
+  #ffffff08 36px,#ffffff08 38px
+ );
+}
+
+.controls{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:20px;
+ padding:20px;
+ flex-wrap:wrap;
+}
+
+button{
+ border:1px solid #c8a9ff;
+ background:#29223c;
+ color:white;
+ padding:14px 25px;
+ border-radius:5px;
+ cursor:pointer;
+ font-weight:bold;
+ letter-spacing:1px;
+ transition:.2s;
+}
+
+button:hover{
+ background:#9a78c9;
+ color:#160f22;
+ transform:translateY(-3px);
+}
+
+button:disabled{opacity:.3;cursor:not-allowed}
+
+#counter{
+ color:#d6c6ed;
+ font-family:Arial,sans-serif;
+}
+
+.progress{
+ width:min(550px,85%);
+ height:3px;
+ background:#373044;
+ margin:0 auto 30px;
+}
+
+#bar{
+ width:5%;
+ height:100%;
+ background:#d2b4ff;
+ transition:.4s;
+}
+
+footer{
+ text-align:center;
+ color:#89839c;
+ font:11px Arial;
+ padding:15px;
+}
+
+@media(max-width:600px){
+ .page{min-height:690px}
+ .character{transform:scale(.75);transform-origin:bottom left;left:8%}
+ .character.two{transform:scale(.7);transform-origin:bottom right;right:5%}
+ .dialogue{font-size:13px;width:75%;padding:13px}
+ .d1{top:25%}
+ .d2{top:43%}
+ .story{font-size:13px;bottom:5%}
+ .moon{width:85px;height:85px}
+ .sun{width:110px;height:110px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ZWISCHEN LICHT & SCHATTEN</h1>
+<p>EINE GESCHICHTE ÜBER DIE ALEVITEN</p>
+</header>
+
+<div class="book">
+<div class="page" id="page"></div>
+</div>
+
+<div class="progress"><div id="bar"></div></div>
+
+<div class="controls">
+<button id="back" onclick="previous()">← ZURÜCK</button>
+<span id="counter">01 / 20</span>
+<button id="next" onclick="next()">WEITER →</button>
+</div>
+
+<footer>
+EIN MANGA ÜBER GLAUBEN · GESCHICHTE · IDENTITÄT · RESPEKT
+</footer>
+
+<script>
+
+const pages=[
+
+{
+theme:"sunset",sky:"sun",title:"ZWISCHEN LICHT & SCHATTEN",
+chapter:"DIE GESCHICHTE BEGINNT",
+a:"Manchmal verstehen wir Menschen nicht, weil wir zu wenig über sie wissen.",
+b:"Heute möchte ich etwas über die Aleviten erfahren.",
+story:"Zwei Jugendliche beginnen ein Gespräch über eine Gemeinschaft, deren Geschichte, Traditionen und Werte sie besser kennenlernen möchten."
+},
+
+{
+theme:"room",title:"EINE FRAGE",
+chapter:"DIE BEGEGNUNG",
+a:"Ich habe das Wort Aleviten schon oft gehört. Aber wer sind sie eigentlich?",
+b:"Aleviten gehören zu einer religiösen Gemeinschaft mit einer langen Geschichte.",
+story:"Aleviten sind eine vielfältige Gemeinschaft. Viele verstehen das Alevitentum als eine Glaubenstradition innerhalb des Islam. Nicht alle Menschen leben ihren Glauben gleich."
+},
+
+{
+theme:"sunset",sky:"sun",title:"DIE WURZELN",
+chapter:"DIE GESCHICHTE",
+a:"Wo hat das Alevitentum eigentlich seinen Ursprung?",
+b:"Seine Geschichte ist eng mit Anatolien verbunden.",
+story:"Anatolien liegt im heutigen Gebiet der Türkei. Dort entwickelten sich über viele Jahrhunderte unterschiedliche religiöse und kulturelle Traditionen."
+},
+
+{
+theme:"night",sky:"moon",title:"DAS LICHT DES MONDES",
+chapter:"GLAUBE UND BEDEUTUNG",
+a:"Ali ist eine besonders wichtige Persönlichkeit im Alevitentum.",
+b:"Er steht für viele Aleviten für Gerechtigkeit, Mut und Menschlichkeit.",
+story:"Ali war der Cousin und Schwiegersohn des Propheten Mohammed. Auch die Zwölf Imame haben in vielen alevitischen Traditionen eine wichtige Bedeutung."
+},
+
+{
+theme:"history",title:"ERINNERUNGEN",
+chapter:"DIE VERGANGENHEIT",
+a:"Die Geschichte war nicht immer einfach.",
+b:"Aleviten mussten in verschiedenen Zeiten Ausgrenzung und Benachteiligung erleben.",
+story:"In unterschiedlichen historischen Zeiten gab es Konflikte und Verfolgung. Viele Familien bewahrten ihre Traditionen trotzdem über Generationen hinweg."
+},
+
+{
+theme:"day",sky:"sun",title:"WAS WIRKLICH ZÄHLT",
+chapter:"DIE WERTE",
+a:"Im Alevitentum sind Menschlichkeit und Gerechtigkeit besonders wichtig.",
+b:"Ein Mensch sollte andere nicht wegen ihrer Herkunft oder ihres Glaubens verurteilen.",
+story:"Liebe, Respekt, Gleichheit und Hilfsbereitschaft gehören zu den wichtigen Werten der alevitischen Tradition."
+},
+
+{
+theme:"night",sky:"moon",title:"EIN ORT DER GEMEINSCHAFT",
+chapter:"DAS CEM",
+a:"Wie feiern Aleviten ihre religiösen Zusammenkünfte?",
+b:"Eine wichtige Zeremonie heißt Cem.",
+story:"Beim Cem kommen Menschen zusammen. Sie beten, sprechen miteinander und stärken ihre Gemeinschaft. Musik und Gesang können ebenfalls dazugehören."
+},
+
+{
+theme:"sunset",title:"EIN ORT FÜR ALLE",
+chapter:"DAS CEMEVI",
+a:"Und wo findet ein Cem statt?",
+b:"Häufig in einem Cemevi.",
+story:"Ein Cemevi ist ein Versammlungs- und Gebetshaus. Es ist auch ein Ort für Kultur, Bildung, Gespräche und Gemeinschaft."
+},
+
+{
+theme:"music",title:"BEWEGUNG DER SEELE",
+chapter:"DER SEMAH",
+a:"Der Semah ist ein wichtiger Bestandteil vieler Cem-Zeremonien.",
+b:"Die Bewegungen haben eine religiöse und symbolische Bedeutung.",
+story:"Der Semah wird zu traditioneller Musik aufgeführt. Er ist nicht einfach nur ein gewöhnlicher Tanz, sondern ein wichtiger Teil der religiösen Tradition."
+},
+
+{
+theme:"music",title:"DIE STIMME DER GESCHICHTE",
+chapter:"MUSIK UND SAZ",
+a:"Musik ist ein wichtiger Teil der alevitischen Kultur.",
+b:"Die Saz begleitet viele traditionelle Lieder und Zusammenkünfte.",
+story:"Mit Liedern werden Geschichten, Erinnerungen und Werte weitergegeben. Musik verbindet häufig ältere und jüngere Generationen."
+},
+
+{
+theme:"night",sky:"moon",title:"ZEIT DER ERINNERUNG",
+chapter:"MUHARREM",
+a:"Viele Aleviten fasten im Monat Muharrem.",
+b:"Dabei wird unter anderem an Imam Hüseyin und Kerbela erinnert.",
+story:"Das Muharrem-Fasten ist für viele eine Zeit der Besinnung, des Mitgefühls und der Erinnerung. Die persönlichen Traditionen können unterschiedlich sein."
+},
+
+{
+theme:"sunset",sky:"sun",title:"EIN ZEICHEN DER HOFFNUNG",
+chapter:"HIZIR",
+a:"Hızır wird in der Tradition mit Hilfe und Schutz verbunden.",
+b:"Er erinnert uns auch an Hoffnung und Hilfsbereitschaft.",
+story:"In vielen Familien gibt es im Februar besondere Hızır-Traditionen und gemeinsame Gebete."
+},
+
+{
+theme:"day",title:"EINE VIELFÄLTIGE GEMEINSCHAFT",
+chapter:"WER GEHÖRT DAZU?",
+a:"Aleviten leben nicht nur in einem einzigen Land.",
+b:"Es gibt alevitische Gemeinschaften in der Türkei, Deutschland und vielen weiteren Ländern.",
+story:"Zur Gemeinschaft gehören Menschen unterschiedlicher Herkunft und Altersgruppen. Manche leben ihren Glauben religiös, andere vor allem kulturell."
+},
+
+{
+theme:"history",title:"GLEICHE RECHTE",
+chapter:"RELIGIONSFREIHEIT",
+a:"Jeder Mensch hat das Recht, seinen Glauben frei zu leben.",
+b:"Auch Aleviten haben Anspruch auf Gleichberechtigung und Religionsfreiheit.",
+story:"Dazu gehört, die eigene Religion ausüben und Traditionen weitergeben zu dürfen. Die Anerkennung und Unterstützung religiöser Einrichtungen ist je nach Land unterschiedlich."
+},
+
+{
+theme:"room",title:"UNSICHTBARE GRENZEN",
+chapter:"VORURTEILE",
+a:"Manche Menschen wissen nur sehr wenig über das Alevitentum.",
+b:"Und aus Unwissenheit entstehen manchmal falsche Vorstellungen.",
+story:"Aleviten werden manchmal mit anderen religiösen Gruppen verwechselt. Vorurteile können zu verletzenden Kommentaren und Ausgrenzung führen."
+},
+
+{
+theme:"night",sky:"moon",title:"WENN MAN NICHT DAZUGEHÖRT",
+chapter:"HERAUSFORDERUNGEN",
+a:"Manche Jugendliche erleben, dass ihre Religion kaum verstanden wird.",
+b:"Niemand sollte sich für seine Herkunft oder seinen Glauben verstecken müssen.",
+story:"Fehlendes Wissen, mangelnde Anerkennung und Diskriminierung können den Alltag erschweren. Jeder Mensch verdient dieselben Chancen."
+},
+
+{
+theme:"sunset",sky:"sun",title:"EINE WELT VOLLER FARBEN",
+chapter:"DIE CHANCEN",
+a:"Unterschiede können uns auch bereichern.",
+b:"Wenn wir einander zuhören, können wir viel voneinander lernen.",
+story:"Schulen, Vereine und persönliche Begegnungen helfen, verschiedene Kulturen kennenzulernen. Vielfalt kann eine Gesellschaft stärker machen."
+},
+
+{
+theme:"night",sky:"moon",title:"WAS ICH GELERNT HABE",
+chapter:"MEINE REFLEXION",
+a:"Mich hat überrascht, wie viele besondere Traditionen es gibt.",
+b:"Besonders interessant finde ich die Bedeutung von Musik, Gemeinschaft und Menschlichkeit.",
+story:"Durch dieses Thema habe ich verstanden, dass hinter jeder Gemeinschaft eine eigene Geschichte und viele persönliche Erfahrungen stehen."
+},
+
+{
+theme:"day",sky:"sun",title:"NIEMAND IST WENIGER WERT",
+chapter:"DIE WICHTIGSTE FRAGE",
+a:"Was hilft, damit sich niemand als Mensch zweiter Klasse fühlt?",
+b:"Respekt, gleiche Rechte, Offenheit und die Bereitschaft zuzuhören.",
+story:"Wir sollten niemanden wegen seiner Religion oder Herkunft ausschließen. Jeder soll sich akzeptiert, sicher und gleichberechtigt fühlen."
+},
+
+{
+theme:"night",sky:"moon",title:"DAS LICHT BLEIBT",
+chapter:"DAS ENDE",
+a:"Wir sind vielleicht verschieden. Aber wir alle verdienen Respekt.",
+b:"Denn niemand ist ein Mensch zweiter Klasse.",
+story:"Eine friedliche Gesellschaft entsteht, wenn wir einander mit Menschlichkeit begegnen. Nicht Vorurteile sollen uns verbinden, sondern Respekt. ENDE."
+}
+
+];
+
+let index=0;
+
+function show(){
+
+const p=pages[index];
+
+const page=document.getElementById("page");
+
+page.style.animation="none";
+void page.offsetWidth;
+page.style.animation="turn .65s ease";
+
+page.innerHTML=`
+<div class="art ${p.theme}">
+<div class="sky"></div>
+
+${p.sky==="moon"?'<div class="moon"></div>':''}
+${p.sky==="sun"?'<div class="sun"></div>':''}
+
+${p.theme==="night"?'<div class="stars"></div>':''}
+
+<div class="land"></div>
+<div class="land second"></div>
+
+<div class="light"></div>
+
+<div class="character">
+<div class="hair"></div>
+<div class="head"></div>
+<div class="body"></div>
+</div>
+
+<div class="character two">
+<div class="hair"></div>
+<div class="head"></div>
+<div class="body"></div>
+</div>
+
+<div class="impact"></div>
+
+<div class="chapter">${p.chapter}</div>
+
+<div class="scene-title">
+<small>✦ ALEVITEN · MANGA ✦</small>
+${p.title}
+</div>
+
+<div class="dialogue d1">
+<b>Person 1</b>
+${p.a}
+</div>
+
+<div class="dialogue d2">
+<b>Person 2</b>
+${p.b}
+</div>
+
+<div class="story">
+<strong>ERZÄHLER:</strong><br>
+${p.story}
+</div>
+
+<div class="page-number">${String(index+1).padStart(2,"0")} / 20</div>
+</div>
+`;
+
+document.getElementById("counter").textContent=
+String(index+1).padStart(2,"0")+" / 20";
+
+document.getElementById("bar").style.width=
+((index+1)/20*100)+"%";
+
+document.getElementById("back").disabled=index===0;
+document.getElementById("next").disabled=index===19;
+
+}
+
+function next(){
+if(index<19){
+index++;
+show();
+}
+}
+
+function previous(){
+if(index>0){
+index--;
+show();
+}
+}
+
+document.addEventListener("keydown",e=>{
+if(e.key==="ArrowRight")next();
+if(e.key==="ArrowLeft")previous();
+});
+
+show();
+
+</script>
+</body>
+</html>
